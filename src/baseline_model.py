@@ -58,6 +58,7 @@ def compute_word_lengths(texts) -> np.ndarray:
 
 def build_baseline_pipeline(
     max_features: int = 20000,
+    C: float = 1.0,
     random_state: int = 42,
 ) -> Pipeline:
     """Buduje kompletny Pipeline: (TF-IDF + skalowana długość tekstu) -> LogisticRegression.
@@ -67,6 +68,7 @@ def build_baseline_pipeline(
 
     Args:
         max_features: Maksymalna liczba cech (unigramów i bigramów) w słowniku TF-IDF.
+        C: Odwrotność siły regularyzacji dla LogisticRegression.
         random_state: Ziarno losowości dla klasyfikatora.
 
     Returns:
@@ -104,6 +106,7 @@ def build_baseline_pipeline(
             (
                 "classifier",
                 LogisticRegression(
+                    C=C,
                     max_iter=1000,
                     class_weight="balanced",
                     random_state=random_state,
